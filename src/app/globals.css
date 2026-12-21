@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  /* ---------- Paleta: consola de build ---------- */
+  --bg: #0b0d10;
+  --surface: #14171c;
+  --surface-hover: #191d23;
+  --border: #262b33;
+  --border-strong: #343943;
+  --text: #e7eaee;
+  --muted: #8a93a1;
+  --muted-dim: #565d68;
+
+  --blue: #4c8dff;
+  --blue-dim: #2c5cc4;
+  --amber: #ffb454;
+  --green: #4ade80;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-muted-dim: var(--muted-dim);
+  --color-blue: var(--blue);
+  --color-blue-dim: var(--blue-dim);
+  --color-amber: var(--amber);
+  --color-green: var(--green);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* compensa la navbar fija */
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body), sans-serif;
+}
+
+::selection {
+  background: var(--blue);
+  color: #06090d;
+}
+
+/* Foco visible y consistente en toda la app */
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
