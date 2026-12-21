@@ -25,7 +25,7 @@ export function Navbar() {
         scrolled ? "border-b border-border bg-bg/80 backdrop-blur-md" : "border-b border-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+      <nav className="page-container flex h-16 items-center justify-between">
         <a href="#top" className="flex items-center gap-3" aria-label="Back to top">
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-text font-[family-name:var(--font-display)] text-[13px] font-bold tracking-tight text-bg">
             {SITE.name

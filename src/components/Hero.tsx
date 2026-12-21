@@ -36,10 +36,10 @@ export function Hero() {
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[780px] -translate-x-1/2 rounded-full bg-blue/20 blur-[120px]"
+        className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[min(1200px,90vw)] -translate-x-1/2 rounded-full bg-blue/20 blur-[120px]"
       />
 
-      <div className="relative mx-auto max-w-6xl px-6 pt-20 pb-24 sm:pt-28 sm:pb-32">
+      <div className="relative page-container pt-20 pb-24 sm:pt-28 sm:pb-32">
         <div className="hero-eyebrow flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-2 rounded-full border border-green/30 bg-green/10 px-3 py-1 text-xs font-medium text-green">
             <span className="relative flex h-2 w-2">
@@ -54,14 +54,14 @@ export function Hero() {
           </span>
         </div>
 
-        <h1 className="mt-8 font-[family-name:var(--font-display)] text-[12vw] leading-[0.98] font-medium tracking-tight text-text sm:text-[7vw] lg:text-[80px]">
+        <h1 className="mt-8 font-[family-name:var(--font-display)] text-[12vw] leading-[0.98] font-medium tracking-tight text-text sm:text-[7vw] lg:text-[80px] 2xl:text-[104px]">
           <span className="hero-line block">Software that</span>
           <span className="hero-line block bg-gradient-to-r from-blue to-[#a78bfa] bg-clip-text text-transparent">
             works, end to end.
           </span>
         </h1>
 
-        <p className="hero-sub mt-8 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+        <p className="hero-sub mt-8 max-w-xl 2xl:max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
           I&apos;m a {SITE.role.toLowerCase()} building complete web products: fast, accessible
           interfaces with React and Next.js, and the APIs behind them with Node.js, Python and
           PostgreSQL — from production sites for real clients to transactional backends.

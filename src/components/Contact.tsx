@@ -55,7 +55,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="border-t border-border">
-      <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+      <div className="page-container py-24 sm:py-32">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber">Contact</p>
         <h2 className="mt-4 max-w-2xl font-[family-name:var(--font-display)] text-4xl font-medium leading-tight text-text sm:text-6xl">
           Have a project in mind? Let&apos;s talk.

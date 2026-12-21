@@ -12,7 +12,7 @@ const SKILLS: { group: string; items: string[] }[] = [
 export function About() {
   return (
     <section id="about" className="border-t border-border">
-      <div className="mx-auto grid max-w-6xl gap-14 px-6 py-24 sm:py-32 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+      <div className="page-container grid gap-14 py-24 sm:py-32 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber">About</p>
           <h2 className="mt-4 font-[family-name:var(--font-display)] text-4xl font-medium leading-tight text-text sm:text-5xl">

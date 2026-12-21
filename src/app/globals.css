@@ -66,3 +66,17 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Contenedor común: header, secciones y footer comparten el mismo ancho y márgenes. */
+@utility page-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  @media (min-width: 640px) {
+    padding-inline: 2.5rem;
+  }
+  @media (min-width: 1280px) {
+    padding-inline: 4rem;
+  }
+}

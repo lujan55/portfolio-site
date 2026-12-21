@@ -17,7 +17,7 @@ export default async function Home() {
         <Hero />
         <StackMarquee />
 
-        <section id="work" className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+        <section id="work" className="page-container py-24 sm:py-32">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber">Selected work</p>
