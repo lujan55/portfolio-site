@@ -28,7 +28,8 @@ export const FALLBACK_PROJECTS: Project[] = [
       "Orders lock product rows (SELECT … FOR UPDATE) so simultaneous sales can never oversell: a test fires 10 concurrent orders at 3 units and exactly 3 succeed. All-or-nothing orders, a stock ledger for every change, an order state machine that restores stock on cancel, admin/staff roles, sales reports and auto-generated OpenAPI docs. Hand-written SQL, no ORM.",
     coverImage: null,
     stack: ["Node.js", "TypeScript", "Fastify", "PostgreSQL", "JWT", "Vitest", "Docker"],
-    status: "case-study",
+    status: "live",
+    liveUrl: "https://stock-api-485f.onrender.com/docs",
     githubUrl: "https://github.com/lujan55/stock-api",
     featured: true,
     apiPreview: {
@@ -52,7 +53,8 @@ export const FALLBACK_PROJECTS: Project[] = [
       "The habitos-cli logic turned into a web service: accounts with bcrypt passwords and JWT, per-user timezones so “today” is the user's today, idempotent check-ins, 30-day completion rates and 12-week calendars. Uniqueness enforced by the database, users fully isolated (404, not 403). Runs on PostgreSQL in production and SQLite in tests.",
     coverImage: null,
     stack: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "pytest", "Docker"],
-    status: "case-study",
+    status: "live",
+    liveUrl: "https://habitos-api-8x48.onrender.com/docs",
     githubUrl: "https://github.com/lujan55/habitos-api",
     featured: true,
     apiPreview: {

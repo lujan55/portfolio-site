@@ -147,6 +147,12 @@ export function ProjectCard({ project }: { project: Project }) {
           </ul>
         ) : null}
 
+        {live && project.apiPreview ? (
+          <p className="mt-5 font-mono text-[11px] leading-relaxed text-muted-dim">
+            Interactive Swagger docs with demo data. Free hosting: the first request may take ~1 min to wake the server.
+          </p>
+        ) : null}
+
         <div className="mt-auto flex flex-wrap gap-5 pt-6 text-sm font-medium">
           {live ? (
             <a
@@ -154,7 +160,8 @@ export function ProjectCard({ project }: { project: Project }) {
               {...(isExternal(live) ? { target: "_blank", rel: "noreferrer" } : {})}
               className="inline-flex items-center gap-1.5 text-blue hover:underline hover:underline-offset-4"
             >
-              {isExternal(live) ? "Visit site" : "Open demo"} <ArrowUpRightIcon width={15} height={15} />
+              {project.apiPreview ? "Try the API" : isExternal(live) ? "Visit site" : "Open demo"}{" "}
+              <ArrowUpRightIcon width={15} height={15} />
             </a>
           ) : null}
           {code ? (
