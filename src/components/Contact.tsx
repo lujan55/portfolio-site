@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { DICTIONARIES, type Locale } from "@/lib/i18n";
 import { SITE, whatsappUrl } from "@/lib/site";
 import {
   ArrowUpRightIcon,
@@ -13,7 +14,8 @@ import {
   WhatsAppIcon,
 } from "./Icons";
 
-export function Contact() {
+export function Contact({ locale }: { locale: Locale }) {
+  const t = DICTIONARIES[locale].contact;
   const [copied, setCopied] = useState(false);
 
   async function copyEmail() {
@@ -35,7 +37,7 @@ export function Contact() {
       external: true,
     },
     {
-      label: "Phone",
+      label: t.phone,
       value: SITE.phone.display,
       href: `tel:${SITE.phone.e164}`,
       Icon: PhoneIcon,
@@ -49,20 +51,19 @@ export function Contact() {
       external: true,
     },
     ...(SITE.linkedin
-      ? [{ label: "LinkedIn", value: "Connect on LinkedIn", href: SITE.linkedin, Icon: LinkedInIcon, external: true }]
+      ? [{ label: "LinkedIn", value: t.linkedin, href: SITE.linkedin, Icon: LinkedInIcon, external: true }]
       : []),
   ];
 
   return (
     <section id="contact" className="border-t border-border">
       <div className="page-container py-24 sm:py-32">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber">Contact</p>
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber">{t.eyebrow}</p>
         <h2 className="mt-4 max-w-2xl font-[family-name:var(--font-display)] text-4xl font-medium leading-tight text-text sm:text-6xl">
-          Have a project in mind? Let&apos;s talk.
+          {t.title}
         </h2>
         <p className="mt-6 max-w-lg text-base leading-relaxed text-muted">
-          I&apos;m open to freelance work and full-time roles. The fastest way to reach me is email
-          or WhatsApp — I usually reply within a day.
+          {t.sub}
         </p>
 
         {/* Email destacado */}
@@ -88,13 +89,13 @@ export function Contact() {
               className="inline-flex items-center gap-2 rounded-lg border border-border-strong px-4 py-2.5 text-sm font-medium text-text transition-colors hover:bg-bg"
             >
               {copied ? <CheckIcon width={16} height={16} className="text-green" /> : <CopyIcon width={16} height={16} />}
-              {copied ? "Copied!" : "Copy"}
+              {copied ? t.copied : t.copy}
             </button>
             <a
               href={`mailto:${SITE.email}`}
               className="inline-flex items-center gap-2 rounded-lg bg-blue px-4 py-2.5 text-sm font-medium text-[#06090d] transition-colors hover:bg-[#6fa2ff]"
             >
-              Send email <ArrowUpRightIcon width={15} height={15} />
+              {t.send} <ArrowUpRightIcon width={15} height={15} />
             </a>
           </div>
         </div>

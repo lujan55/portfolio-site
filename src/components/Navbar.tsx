@@ -1,15 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { DICTIONARIES, HOME_PATH, type Locale } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
 
-const LINKS = [
-  { href: "#work", label: "Work" },
-  { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
-];
+export function Navbar({ locale }: { locale: Locale }) {
+  const t = DICTIONARIES[locale].nav;
+  const other: Locale = locale === "es" ? "en" : "es";
+  const LINKS = [
+    { href: "#work", label: t.work },
+    { href: "#about", label: t.about },
+    { href: "#contact", label: t.contact },
+  ];
 
-export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -26,7 +29,7 @@ export function Navbar() {
       }`}
     >
       <nav className="page-container flex h-16 items-center justify-between">
-        <a href="#top" className="flex items-center gap-3" aria-label="Back to top">
+        <a href="#top" className="flex items-center gap-3" aria-label={t.backToTop}>
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-text font-[family-name:var(--font-display)] text-[13px] font-bold tracking-tight text-bg">
             {SITE.name
               .split(" ")
@@ -52,11 +55,22 @@ export function Navbar() {
               </li>
             ))}
           </ul>
+          {/* Cambio de idioma: cada idioma tiene su propia URL ("/" y "/en"). */}
+          <a
+            href={HOME_PATH[other]}
+            hrefLang={other}
+            lang={other}
+            aria-label={t.switchLabel}
+            title={t.switchLabel}
+            className="rounded-md border border-border px-2.5 py-1.5 font-mono text-xs text-muted transition-colors hover:border-border-strong hover:text-text"
+          >
+            {t.switchTo}
+          </a>
           <a
             href={`mailto:${SITE.email}`}
-            className="ml-2 rounded-md bg-text px-4 py-2 text-sm font-medium text-bg transition-opacity hover:opacity-85"
+            className="ml-1 rounded-md bg-text px-4 py-2 text-sm font-medium text-bg transition-opacity hover:opacity-85"
           >
-            Hire me
+            {t.hire}
           </a>
         </div>
       </nav>

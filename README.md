@@ -25,7 +25,7 @@ Two things worth pointing out about it in an interview:
 - It respects `prefers-reduced-motion`: the ambient wave animation freezes, but the cursor-triggered ripple still works, since that's user-initiated rather than autoplaying motion.
 - It detects WebGL support before mounting the `Canvas` and shows a plain-text fallback instead of crashing if it's unavailable.
 
-Code lives in `src/components/lab/` and `src/app/lab/page.tsx`.
+Code lives in `src/components/lab/` and `src/app/(en)/lab/page.tsx`.
 
 ## Running it locally
 
@@ -65,12 +65,16 @@ breaks because of a missing or misconfigured CMS.
 ```
 src/
 ├── app/
-│   ├── page.tsx              # Home page — fetches projects, assembles sections
-│   ├── layout.tsx             # Fonts (Space Grotesk / Inter / JetBrains Mono)
-│   ├── globals.css             # Design tokens (colors, focus states, reduced motion)
-│   ├── studio/[[...tool]]/       # Sanity Studio, embedded at /studio
-│   └── lab/                        # Interactive WebGL experiment
+│   ├── (es)/                   # Spanish root layout (<html lang="es">)
+│   │   ├── page.tsx            #   Home in Spanish, served at /
+│   │   └── studio/[[...tool]]/ #   Sanity Studio, embedded at /studio
+│   ├── (en)/                   # English root layout (<html lang="en">)
+│   │   ├── en/page.tsx         #   Home in English, served at /en
+│   │   └── lab/                #   Interactive WebGL experiment
+│   └── globals.css             # Design tokens (colors, focus states, reduced motion)
 ├── components/
+│   ├── RootShell.tsx           # Fonts, <html>/<body> and per-language metadata
+│   ├── HomePage.tsx            # Home sections, rendered for a given locale
 │   ├── lab/                     # Scene, shader material, a11y/support hooks
 │   ├── StatusBar.tsx          # Sticky terminal-style status line (the "signature" element)
 │   ├── Hero.tsx                # GSAP entrance animation
@@ -79,6 +83,8 @@ src/
 │   ├── StackMarquee.tsx           # Infinite-scroll tech stack strip
 │   └── Footer.tsx
 ├── lib/
+│   ├── i18n.ts                 # Spanish/English UI copy (projects carry their own translations)
+│   ├── site.ts                 # Contact details, LinkedIn and CV links
 │   ├── types.ts                # Shared Project type
 │   ├── get-projects.ts          # Sanity fetch with graceful fallback
 │   └── fallback-projects.ts       # Sample content (used until Sanity is connected)

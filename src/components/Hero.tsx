@@ -2,10 +2,13 @@
 
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
+import { DICTIONARIES, type Locale } from "@/lib/i18n";
 import { SITE, whatsappUrl } from "@/lib/site";
-import { ArrowUpRightIcon, GitHubIcon, LinkedInIcon, MailIcon, MapPinIcon, WhatsAppIcon } from "./Icons";
+import { ArrowDownIcon, ArrowUpRightIcon, GitHubIcon, LinkedInIcon, MailIcon, MapPinIcon, WhatsAppIcon } from "./Icons";
 
-export function Hero() {
+export function Hero({ locale }: { locale: Locale }) {
+  const t = DICTIONARIES[locale].hero;
+  const cv = SITE.cv[locale];
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -46,7 +49,7 @@ export function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-green" />
             </span>
-            Available for new projects
+            {t.available}
           </span>
           <span className="inline-flex items-center gap-1.5 text-xs text-muted">
             <MapPinIcon width={14} height={14} />
@@ -55,16 +58,14 @@ export function Hero() {
         </div>
 
         <h1 className="mt-8 font-[family-name:var(--font-display)] text-[12vw] leading-[0.98] font-medium tracking-tight text-text sm:text-[7vw] lg:text-[80px] 2xl:text-[104px]">
-          <span className="hero-line block">Software that</span>
+          <span className="hero-line block">{t.line1}</span>
           <span className="hero-line block bg-gradient-to-r from-blue to-[#a78bfa] bg-clip-text text-transparent">
-            works, end to end.
+            {t.line2}
           </span>
         </h1>
 
         <p className="hero-sub mt-8 max-w-xl 2xl:max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-          I&apos;m a {SITE.role.toLowerCase()} building complete web products: fast, accessible
-          interfaces with React and Next.js, and the APIs behind them with Node.js, Python and
-          PostgreSQL — from production sites for real clients to transactional backends.
+          {t.sub}
         </p>
 
         <div className="hero-cta mt-10 flex flex-wrap items-center gap-3">
@@ -72,14 +73,23 @@ export function Hero() {
             href="#work"
             className="rounded-lg bg-blue px-5 py-3 text-sm font-medium text-[#06090d] shadow-[0_8px_30px_-8px_var(--blue)] transition-colors hover:bg-[#6fa2ff]"
           >
-            View my work
+            {t.viewWork}
           </a>
           <a
             href="#contact"
             className="inline-flex items-center gap-1.5 rounded-lg border border-border-strong px-5 py-3 text-sm font-medium text-text transition-colors hover:bg-surface"
           >
-            Get in touch <ArrowUpRightIcon width={15} height={15} />
+            {t.contact} <ArrowUpRightIcon width={15} height={15} />
           </a>
+          {cv ? (
+            <a
+              href={cv}
+              download
+              className="inline-flex items-center gap-1.5 rounded-lg px-4 py-3 text-sm font-medium text-muted transition-colors hover:text-text"
+            >
+              <ArrowDownIcon width={15} height={15} /> {t.downloadCv}
+            </a>
+          ) : null}
         </div>
 
         <ul className="hero-social mt-12 flex items-center gap-2">

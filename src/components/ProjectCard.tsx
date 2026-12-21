@@ -1,13 +1,8 @@
 import Image from "next/image";
+import { DICTIONARIES, type Locale } from "@/lib/i18n";
 import type { Project } from "@/lib/types";
 import { urlForImage } from "@/sanity/image";
 import { ArrowUpRightIcon, GitHubIcon } from "./Icons";
-
-const STATUS_LABEL: Record<Project["status"], string> = {
-  live: "Live",
-  "case-study": "Case study",
-  wip: "In progress",
-};
 
 const STATUS_DOT: Record<Project["status"], string> = {
   live: "bg-green",
@@ -15,11 +10,11 @@ const STATUS_DOT: Record<Project["status"], string> = {
   wip: "bg-amber",
 };
 
-function StatusPill({ status }: { status: Project["status"] }) {
+function StatusPill({ status, label }: { status: Project["status"]; label: string }) {
   return (
     <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-muted">
       <span className={`h-1.5 w-1.5 rounded-full ${STATUS_DOT[status]}`} aria-hidden />
-      {STATUS_LABEL[status]}
+      {label}
     </span>
   );
 }
@@ -34,7 +29,7 @@ function isExternal(url: string) {
   return url.startsWith("http");
 }
 
-function Cover({ project }: { project: Project }) {
+function Cover({ project, alt }: { project: Project; alt: string }) {
   const src = project.coverImage
     ? urlForImage(project.coverImage).width(1440).height(900).url()
     : project.coverSrc;
@@ -56,7 +51,7 @@ function Cover({ project }: { project: Project }) {
         {src ? (
           <Image
             src={src}
-            alt={`Screenshot of ${project.title}`}
+            alt={alt}
             width={1440}
             height={900}
             sizes="(min-width: 1024px) 560px, 100vw"
@@ -105,7 +100,9 @@ function ApiPreview({ preview }: { preview: NonNullable<Project["apiPreview"]> }
 }
 
 /** Tarjeta grande para proyectos destacados. */
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project, locale }: { project: Project; locale: Locale }) {
+  const t = DICTIONARIES[locale].project;
+  const alt = `${t.screenshotOf} ${project.title}`;
   const live = project.liveUrl;
   const code = project.githubUrl;
 
@@ -118,10 +115,10 @@ export function ProjectCard({ project }: { project: Project }) {
           tabIndex={-1}
           aria-hidden
         >
-          <Cover project={project} />
+          <Cover project={project} alt={alt} />
         </a>
       ) : (
-        <Cover project={project} />
+        <Cover project={project} alt={alt} />
       )}
 
       <div className="flex flex-1 flex-col p-6 sm:p-7">
@@ -129,7 +126,7 @@ export function ProjectCard({ project }: { project: Project }) {
           <h3 className="font-[family-name:var(--font-display)] text-2xl font-medium text-text">
             {project.title}
           </h3>
-          <StatusPill status={project.status} />
+          <StatusPill status={project.status} label={t.status[project.status]} />
         </div>
 
         <p className="mt-2 text-[15px] leading-relaxed text-text/90">{project.pitch}</p>
@@ -149,7 +146,7 @@ export function ProjectCard({ project }: { project: Project }) {
 
         {live && project.apiPreview ? (
           <p className="mt-5 font-mono text-[11px] leading-relaxed text-muted-dim">
-            Interactive Swagger docs with demo data. Free hosting: the first request may take ~1 min to wake the server.
+            {t.apiNote}
           </p>
         ) : null}
 
@@ -160,7 +157,7 @@ export function ProjectCard({ project }: { project: Project }) {
               {...(isExternal(live) ? { target: "_blank", rel: "noreferrer" } : {})}
               className="inline-flex items-center gap-1.5 text-blue hover:underline hover:underline-offset-4"
             >
-              {project.apiPreview ? "Try the API" : isExternal(live) ? "Visit site" : "Open demo"}{" "}
+              {project.apiPreview ? t.tryApi : isExternal(live) ? t.visit : t.demo}{" "}
               <ArrowUpRightIcon width={15} height={15} />
             </a>
           ) : null}
@@ -171,7 +168,7 @@ export function ProjectCard({ project }: { project: Project }) {
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-text"
             >
-              <GitHubIcon width={15} height={15} /> Source
+              <GitHubIcon width={15} height={15} /> {t.source}
             </a>
           ) : null}
         </div>

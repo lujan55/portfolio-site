@@ -15,6 +15,9 @@ export const SITE = {
   },
   // Completar cuando el perfil esté listo; mientras esté vacío no se muestra.
   linkedin: "",
+  // CV descargable: subir los PDF a /public/cv/ y poner acá su ruta
+  // (por ejemplo "/cv/lujan-moyano-cv.pdf"). Mientras esté vacío, el botón no aparece.
+  cv: { es: "", en: "" },
 } as const;
 
 export const whatsappUrl = `https://wa.me/${SITE.phone.e164.replace("+", "")}`;

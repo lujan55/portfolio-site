@@ -18,4 +18,6 @@ export type Project = {
   featured?: boolean;
   /** Para proyectos sin interfaz (APIs): una request de ejemplo y su respuesta, usada como portada. */
   apiPreview?: { request: string; status: string; response: string };
+  /** Textos en otros idiomas; lo que falte se muestra en el idioma original. */
+  translations?: Partial<Record<"es" | "en", { pitch?: string; description?: string }>>;
 };

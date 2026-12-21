@@ -89,3 +89,11 @@ export function MapPinIcon(props: IconProps) {
     </svg>
   );
 }
+
+export function ArrowDownIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M12 4v14M6 12l6 6 6-6M5 21h14" />
+    </svg>
+  );
+}

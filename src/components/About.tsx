@@ -1,41 +1,76 @@
-import { SITE } from "@/lib/site";
+import { DICTIONARIES, type Locale } from "@/lib/i18n";
 
-const SKILLS: { group: string; items: string[] }[] = [
-  { group: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML & CSS"] },
-  { group: "Backend", items: ["Node.js", "Fastify", "Python", "FastAPI", "REST APIs", "JWT auth"] },
-  { group: "Data", items: ["PostgreSQL", "SQL", "SQLAlchemy", "SQLite", "Sanity CMS"] },
-  { group: "Motion & graphics", items: ["GSAP", "Three.js / R3F", "GLSL shaders", "SVG"] },
-  { group: "Testing & delivery", items: ["Vitest", "pytest", "Docker", "GitHub Actions", "Git"] },
-  { group: "Craft", items: ["Accessibility", "Responsive design", "Figma to code", "API design"] },
-];
+export function About({ locale }: { locale: Locale }) {
+  const t = DICTIONARIES[locale].about;
+  const g = t.skillGroups;
+  const s = t.skills;
 
-export function About() {
+  const skills: { group: string; items: string[] }[] = [
+    { group: g.frontend, items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML & CSS"] },
+    { group: g.backend, items: ["Node.js", "Fastify", "Python", "FastAPI", s.rest, s.jwt] },
+    { group: g.data, items: ["PostgreSQL", "SQL", "SQLAlchemy", "SQLite", "Sanity CMS"] },
+    { group: g.motion, items: ["GSAP", "Three.js / R3F", "GLSL shaders", "SVG"] },
+    { group: g.delivery, items: ["Vitest", "pytest", "Docker", "GitHub Actions", "Git"] },
+    { group: g.craft, items: [s.a11y, s.responsive, s.figma, s.apiDesign] },
+  ];
+
+  const education = [
+    { title: t.degree, detail: null, status: t.completed },
+    { title: t.course, detail: "Hudson Community College", status: t.completedCourse },
+  ];
+  const languages = [
+    { name: t.spanish, level: t.native },
+    { name: t.english, level: t.englishLevel },
+  ];
+
   return (
     <section id="about" className="border-t border-border">
       <div className="page-container grid gap-14 py-24 sm:py-32 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber">About</p>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber">{t.eyebrow}</p>
           <h2 className="mt-4 font-[family-name:var(--font-display)] text-4xl font-medium leading-tight text-text sm:text-5xl">
-            Details are the product.
+            {t.title}
           </h2>
           <div className="mt-8 space-y-5 text-base leading-relaxed text-muted">
+            <p>{t.p1}</p>
             <p>
-              I&apos;m a {SITE.role.toLowerCase()} based in {SITE.location}. I take projects from a
-              Figma file or a rough idea all the way to production — the interface, the API and the
-              database behind it — like the site I built and shipped for NOA Containers.
+              {t.p2a}
+              <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-text">eval()</code>
+              {t.p2b}
             </p>
-            <p>
-              I like the parts most people skip: the animation timing, the keyboard support, the
-              empty and error states, writing the parser instead of reaching for{" "}
-              <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-text">eval()</code>.
-              On the backend that means transactions that hold up under concurrent requests,
-              permissions enforced on the server, and tests that prove it.
-            </p>
+          </div>
+
+          <div className="mt-12 grid gap-10 sm:grid-cols-[1.4fr_1fr]">
+            <div>
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">{t.education}</h3>
+              <ul className="mt-4 space-y-4">
+                {education.map((e) => (
+                  <li key={e.title} className="border-l-2 border-blue/50 pl-4">
+                    <p className="text-[15px] font-medium leading-snug text-text">{e.title}</p>
+                    <p className="mt-1 text-sm text-muted">
+                      {e.detail ? `${e.detail} · ` : ""}
+                      <span className="text-green">{e.status}</span>
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">{t.languages}</h3>
+              <ul className="mt-4 space-y-4">
+                {languages.map((l) => (
+                  <li key={l.name} className="border-l-2 border-border-strong pl-4">
+                    <p className="text-[15px] font-medium leading-snug text-text">{l.name}</p>
+                    <p className="mt-1 text-sm text-muted">{l.level}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          {SKILLS.map(({ group, items }) => (
+        <div className="grid content-start gap-4 sm:grid-cols-2">
+          {skills.map(({ group, items }) => (
             <div key={group} className="rounded-xl border border-border bg-surface p-6">
               <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">{group}</h3>
               <ul className="mt-4 flex flex-wrap gap-2">
