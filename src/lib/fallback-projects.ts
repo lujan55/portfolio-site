@@ -27,6 +27,28 @@ export const FALLBACK_PROJECTS: Project[] = [
     featured: true,
   },
   {
+    _id: "fallback-umbral",
+    title: "Umbral",
+    slug: { current: "umbral" },
+    translations: {
+      es: {
+        pitch: "Sitio de marca para un festival ficticio de luz y sonido, armado desde un CMS y con animación cuidada.",
+        description:
+          "Cada página se arma en Sanity a partir de 8 bloques, sin tocar código. El contenido queda en caché con \"use cache\" y etiquetas, y un webhook firmado de Sanity lo revalida al publicar; también hay vista previa de borradores. La animación usa GSAP (SplitText, un hero fijo con ScrollTrigger que se cruza como un umbral) y Motion (luz que sigue al cursor, marquesina que reacciona a la velocidad del scroll), y la tapa de cada artista viaja hasta su página con View Transitions. Cada página existe también en Markdown para agentes, con /llms.txt. La marca y los artistas son inventados.",
+      },
+    },
+    pitch: "Brand site for a fictional light and sound festival, built from a CMS with studio-grade motion.",
+    description:
+      "Editors put every page together in Sanity from 8 block types, with no new code. Content is cached with \"use cache\" and tags, a signed Sanity webhook revalidates it on publish, and drafts can be previewed. Motion uses GSAP (SplitText, a pinned ScrollTrigger hero you walk through like a threshold) and Motion (a cursor-following light, a marquee that reacts to scroll speed), and each artist's cover morphs into their page with View Transitions. Every page is also served as Markdown for agents, with /llms.txt. The brand and artists are invented.",
+    coverImage: null,
+    stack: ["Next.js 16", "React 19", "TypeScript", "Sanity", "GSAP", "Motion", "Tailwind"],
+    status: "live",
+    liveUrl: "https://umbral-lujan-moyano.vercel.app",
+    coverSrc: "/projects/umbral.jpg",
+    githubUrl: "https://github.com/lujan55/umbral",
+    featured: true,
+  },
+  {
     _id: "fallback-stock-panel",
     title: "Stock Panel",
     slug: { current: "stock-panel" },
@@ -195,7 +217,7 @@ Authorization: Bearer eyJhbGciOi…`,
     liveUrl: "https://lujan55.github.io/calculadora/",
     coverSrc: "/projects/calculadora.png",
     githubUrl: "https://github.com/lujan55/calculadora",
-    featured: true,
+    featured: false,
   },
   {
     _id: "fallback-habitos",
