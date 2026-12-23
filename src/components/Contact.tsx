@@ -51,7 +51,7 @@ export function Contact({ locale }: { locale: Locale }) {
       external: true,
     },
     ...(SITE.linkedin
-      ? [{ label: "LinkedIn", value: t.linkedin, href: SITE.linkedin, Icon: LinkedInIcon, external: true }]
+      ? [{ label: "LinkedIn", value: SITE.linkedin.split("linkedin.com/")[1], href: SITE.linkedin, Icon: LinkedInIcon, external: true }]
       : []),
   ];
 
