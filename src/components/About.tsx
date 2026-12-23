@@ -16,7 +16,7 @@ export function About({ locale }: { locale: Locale }) {
 
   const education = [
     { title: t.degree, detail: t.degreeSchool, status: t.completed },
-    { title: t.course, detail: "Hudson Community College", status: t.completedCourse },
+    { title: t.course, detail: "Hudson County Community College", status: t.completedCourse },
   ];
   const languages = [
     { name: t.spanish, level: t.native },
