@@ -29,7 +29,7 @@ export function Navbar({ locale }: { locale: Locale }) {
       }`}
     >
       <nav className="page-container flex h-16 items-center justify-between">
-        <a href="#top" className="flex items-center gap-3" aria-label={t.backToTop}>
+        <a href="#top" className="flex items-center gap-2 sm:gap-3" aria-label={t.backToTop}>
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-text font-[family-name:var(--font-display)] text-[13px] font-bold tracking-tight text-bg">
             {SITE.name
               .split(" ")
@@ -37,18 +37,18 @@ export function Navbar({ locale }: { locale: Locale }) {
               .slice(0, 2)
               .join("")}
           </span>
-          <span className="font-[family-name:var(--font-display)] text-[15px] font-medium text-text">
+          <span className="font-[family-name:var(--font-display)] whitespace-nowrap text-[15px] font-medium text-text">
             {SITE.name}
           </span>
         </a>
 
         <div className="flex items-center gap-1 sm:gap-2">
-          <ul className="hidden items-center gap-1 sm:flex">
+          <ul className="hidden items-center gap-1 md:flex">
             {LINKS.map((l) => (
               <li key={l.href}>
                 <a
                   href={l.href}
-                  className="rounded-md px-3 py-2 text-sm text-muted transition-colors hover:text-text"
+                  className="whitespace-nowrap rounded-md px-3 py-2 text-sm text-muted transition-colors hover:text-text"
                 >
                   {l.label}
                 </a>
@@ -68,7 +68,7 @@ export function Navbar({ locale }: { locale: Locale }) {
           </a>
           <a
             href={`mailto:${SITE.email}`}
-            className="ml-1 rounded-md bg-text px-4 py-2 text-sm font-medium text-bg transition-opacity hover:opacity-85"
+            className="ml-1 whitespace-nowrap rounded-md bg-text px-3 py-2 text-sm sm:px-4 font-medium text-bg transition-opacity hover:opacity-85"
           >
             {t.hire}
           </a>

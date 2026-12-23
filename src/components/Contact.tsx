@@ -67,40 +67,40 @@ export function Contact({ locale }: { locale: Locale }) {
         </p>
 
         {/* Email destacado */}
-        <div className="mt-12 flex flex-col gap-4 rounded-2xl border border-border bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="mt-12 flex flex-col gap-4 rounded-2xl border border-border bg-surface p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-4">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-blue/15 text-blue">
+            <span className="hidden h-12 w-12 shrink-0 min-[420px]:grid place-items-center rounded-xl bg-blue/15 text-blue">
               <MailIcon width={22} height={22} />
             </span>
             <div className="min-w-0">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Email</p>
               <a
                 href={`mailto:${SITE.email}`}
-                className="block break-all font-[family-name:var(--font-display)] text-lg font-medium text-text hover:text-blue sm:text-2xl"
+                className="block break-all font-[family-name:var(--font-display)] text-base min-[360px]:text-lg font-medium text-text hover:text-blue sm:text-2xl md:text-xl lg:text-2xl"
               >
                 {SITE.email}
               </a>
             </div>
           </div>
-          <div className="flex gap-2">
+          <div className="flex shrink-0 gap-2">
             <button
               type="button"
               onClick={copyEmail}
-              className="inline-flex items-center gap-2 rounded-lg border border-border-strong px-4 py-2.5 text-sm font-medium text-text transition-colors hover:bg-bg"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-border-strong px-4 py-2.5 text-sm font-medium text-text transition-colors hover:bg-bg"
             >
               {copied ? <CheckIcon width={16} height={16} className="text-green" /> : <CopyIcon width={16} height={16} />}
               {copied ? t.copied : t.copy}
             </button>
             <a
               href={`mailto:${SITE.email}`}
-              className="inline-flex items-center gap-2 rounded-lg bg-blue px-4 py-2.5 text-sm font-medium text-[#06090d] transition-colors hover:bg-[#6fa2ff]"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-blue px-4 py-2.5 text-sm font-medium text-[#06090d] transition-colors hover:bg-[#6fa2ff]"
             >
               {t.send} <ArrowUpRightIcon width={15} height={15} />
             </a>
           </div>
         </div>
 
-        <ul className={`mt-4 grid gap-4 ${channels.length > 3 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"}`}>
+        <ul className={`mt-4 grid gap-4 ${channels.length > 3 ? "md:grid-cols-2 xl:grid-cols-4" : "sm:grid-cols-3"}`}>
           {channels.map(({ label, value, href, Icon, external }) => (
             <li key={label}>
               <a
