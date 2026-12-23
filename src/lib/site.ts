@@ -13,8 +13,8 @@ export const SITE = {
     user: "lujan55",
     url: "https://github.com/lujan55",
   },
-  // Completar cuando el perfil esté listo; mientras esté vacío no se muestra.
-  linkedin: "",
+  // Si queda vacío, no se muestra.
+  linkedin: "https://www.linkedin.com/in/lujan-moyano",
   // CV descargable: subir los PDF a /public/cv/ y poner acá su ruta
   // (por ejemplo "/cv/lujan-moyano-cv.pdf"). Mientras esté vacío, el botón no aparece.
   cv: { es: "", en: "" },
